@@ -184,11 +184,6 @@ stock void InitGameMovement(GameData gd)
 		PrepSDKCall_AddParameter(SDKType_PlainOldData, SDKPass_Plain);
 		PrepSDKCall_AddParameter(SDKType_Float, SDKPass_Plain);
 		
-		if(gEngineVersion == Engine_CSS)
-		{
-			PrepSDKCall_AddParameter(SDKType_Float, SDKPass_Plain);
-		}
-		
 		PrepSDKCall_SetReturnInfo(SDKType_PlainOldData, SDKPass_Plain);
 		
 		gClipVelocity = EndPrepSDKCall();
@@ -224,6 +219,9 @@ stock void InitGameMovement(GameData gd)
 		PrepSDKCall_AddParameter(SDKType_PlainOldData, SDKPass_Plain);
 		PrepSDKCall_AddParameter(SDKType_PlainOldData, SDKPass_Plain);
 		PrepSDKCall_AddParameter(SDKType_PlainOldData, SDKPass_Plain);
+
+		// The Linux CS:S function takes overbounce and a redirect coefficient
+		PrepSDKCall_AddParameter(SDKType_Float, SDKPass_Plain);
 		PrepSDKCall_AddParameter(SDKType_Float, SDKPass_Plain);
 		
 		PrepSDKCall_SetReturnInfo(SDKType_PlainOldData, SDKPass_Plain);
