@@ -130,8 +130,7 @@
 				}
 				"linux"
 				{
-					"signature"	"CGameMovement::TracePlayerBBox"
-					"read"	"475"
+					"signature"	"g_pEntityList"
 				}
 			}
 			
@@ -140,12 +139,11 @@
 				"windows"
 				{
 					"signature"	"CGameMovement::TryPlayerMove"
-					"read" "793"
+					"read" "1301"
 				}
 				"linux"
 				{
-					"signature"	"CGameMovement::TryPlayerMove"
-					"read"	"667"
+					"signature"	"IMoveHelper::sm_pSingleton"
 				}
 				
 				"read" "0"
@@ -160,14 +158,34 @@
 				}
 				"linux"
 				{
-					"signature"	"CTraceFilterSimple::CTraceFilterSimple"
-					"read" "11"
+					"signature"	"CTraceFilterSimple::vtable"
+					// Skip the offset-to-top and RTTI fields on Linux i386
+					"offset"	"8"
 				}
 			}
 		}
 		
 		"Signatures"
 		{
+			// Resolve the Linux data symbols directly so code generation cannot shift these lookups
+			"g_pEntityList"
+			{
+				"library"		"server"
+				"linux"			"@g_pEntityList"
+			}
+
+			"IMoveHelper::sm_pSingleton"
+			{
+				"library"		"server"
+				"linux"			"@_ZN11IMoveHelper13sm_pSingletonE"
+			}
+
+			"CTraceFilterSimple::vtable"
+			{
+				"library"		"server"
+				"linux"			"@_ZTV18CTraceFilterSimple"
+			}
+
 			"CMoveHelperServer::CMoveHelperServer"
 			{
 				"library"		"server"
@@ -192,7 +210,7 @@
 			"CGameMovement::TryPlayerMove"
 			{
 				"library"		"server"
-				"windows"		"\x55\x8B\xEC\x81\xEC\x2A\x2A\x2A\x2A\x56\x57\x33\xC0"
+				"windows"		"\x55\x8B\xEC\x81\xEC\x2A\x2A\x2A\x2A\x56\x33\xC0\x33\xF6\x57\x8B\xF9"
 				"linux"			"@_ZN13CGameMovement13TryPlayerMoveEP6VectorP10CGameTracef"
 			}
 			
