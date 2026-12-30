@@ -43,6 +43,7 @@ EngineVersion gEngineVersion;
 
 ConVar gRampBumpCount,
 	gBounce,
+	gWallbug,
 	gRampInitialRetraceLength,
 	gNoclipWorkAround,
 	gBevelFix,
@@ -93,6 +94,7 @@ public void OnPluginStart()
 	gDispFix = CreateConVar("momsurffix_disp_fix", "1", "Stops triangle joints on displacements from randomly stopping you (the engine reports the joint's invisible edge plane instead of the triangle you slid onto)", .hasMin = true, .min = 0.0, .hasMax = true, .max = 1.0);
 	gBounce = FindConVar("sv_bounce");
 	ASSERT_MSG(gBounce, "\"sv_bounce\" convar wasn't found!");
+	gWallbug = FindConVar("sv_wallbug");
 	
 	AutoExecConfig();
 	
@@ -408,6 +410,8 @@ int TryPlayerMove(CGameMovement pThis, Vector pFirstDest, CGameTrace pFirstTrace
 		}
 		
 		VectorMA(fixed_origin, time_left, VectorToArray(vecVelocity), end);
+		if(numplanes == 1 && gWallbug != null && !gWallbug.BoolValue)
+			VectorMA(end, 0.03125, planes[0], end);
 		
 		if(pFirstDest.Address != Address_Null && IsEqual(end, VectorToArray(pFirstDest)))
 		{
